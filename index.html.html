@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sherwin DV. Macapia — AI Automation Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0b;
+    --bg-card: #111114;
+    --bg-card2: #16161a;
+    --border: rgba(255,255,255,0.07);
+    --border-hover: rgba(255,255,255,0.15);
+    --text: #f0ede8;
+    --text-muted: #7a7875;
+    --text-dim: #4a4845;
+    --accent: #e8c46a;
+    --accent-dim: rgba(232,196,106,0.12);
+    --accent-glow: rgba(232,196,106,0.04);
+    --teal: #4ecdc4;
+    --teal-dim: rgba(78,205,196,0.1);
+    --red: #ff6b6b;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'Outfit', sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border-hover); border-radius: 2px; }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.25rem 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(10,10,11,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    font-weight: 400;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-cta {
+    font-size: 12px;
+    font-family: var(--mono);
+    color: var(--accent) !important;
+    border: 1px solid rgba(232,196,106,0.3);
+    padding: 0.4rem 1rem;
+    border-radius: 2px;
+    transition: background 0.2s, color 0.2s !important;
+  }
+
+  .nav-cta:hover {
+    background: var(--accent-dim);
+    color: var(--accent) !important;
+  }
+
+  /* SECTIONS */
+  section { padding: 6rem 0; }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2.5rem;
+  }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 5rem;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 5vw, 5rem);
+    line-height: 1.1;
+    font-weight: 400;
+    margin-bottom: 0.25rem;
+    letter-spacing: -0.01em;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-top: 1.5rem;
+    max-width: 440px;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+
+  .hero-actions {
+    margin-top: 2.5rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--accent);
+    color: #0a0a0b;
+    padding: 0.8rem 1.75rem;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+
+  .btn-ghost {
+    display: inline-block;
+    color: var(--text-muted);
+    padding: 0.8rem 1.75rem;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    border: 1px solid var(--border-hover);
+    border-radius: 2px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-ghost:hover { border-color: var(--text-muted); color: var(--text); }
+
+  /* HERO STATS */
+  .hero-stats {
+    display: grid;
+    grid-template-rows: auto;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .stat-block {
+    background: var(--bg-card);
+    padding: 1.5rem 1.75rem;
+    transition: background 0.2s;
+  }
+
+  .stat-block:hover { background: var(--bg-card2); }
+
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 2.8rem;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+
+  /* BG DECORATION */
+  .hero-bg {
+    position: absolute;
+    top: 0; right: 0;
+    width: 50%;
+    height: 100%;
+    opacity: 0.03;
+    pointer-events: none;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* SECTION LABELS */
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  h2 {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    letter-spacing: -0.01em;
+  }
+
+  h2 em { font-style: italic; color: var(--accent); }
+
+  .section-intro {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    max-width: 540px;
+    font-weight: 300;
+    line-height: 1.8;
+    margin-bottom: 3.5rem;
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 0;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .about-body p {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    line-height: 1.9;
+    margin-bottom: 1.25rem;
+  }
+
+  .about-body strong { color: var(--text); font-weight: 500; }
+
+  .about-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 0.5rem;
+  }
+
+  .aside-item {
+    background: var(--bg-card);
+    padding: 1rem 1.25rem;
+  }
+
+  .aside-label {
+    font-size: 11px;
+    font-family: var(--mono);
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.35rem;
+  }
+
+  .aside-value {
+    font-size: 14px;
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  /* CASE STUDIES */
+  #work { background: var(--bg); }
+
+  .case-filters {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filter-btn:hover, .filter-btn.active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-dim);
+  }
+
+  .cases-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .case-card {
+    background: var(--bg-card);
+    padding: 2rem;
+    transition: background 0.25s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .case-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--accent);
+    transition: height 0.3s ease;
+  }
+
+  .case-card:hover { background: var(--bg-card2); }
+  .case-card:hover::before { height: 100%; }
+
+  .case-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 1rem;
+  }
+
+  .case-tag span {
+    color: var(--teal);
+    font-size: 10px;
+  }
+
+  .case-title {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+
+  .case-problem {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 300;
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+  }
+
+  .case-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .stack-pill {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+  }
+
+  .case-outcome {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 13px;
+    color: var(--teal);
+    font-weight: 400;
+  }
+
+  .case-outcome::before {
+    content: '→';
+    opacity: 0.6;
+    flex-shrink: 0;
+  }
+
+  /* TOOLS */
+  #tools { background: var(--bg); }
+
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 1px;
+  }
+
+  .tool-item {
+    background: var(--bg-card);
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    transition: background 0.2s;
+  }
+
+  .tool-item:hover { background: var(--bg-card2); }
+
+  .tool-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: var(--text-dim);
+  }
+
+  .tool-dot.accent { background: var(--accent); }
+  .tool-dot.teal { background: var(--teal); }
+  .tool-dot.red { background: var(--red); }
+
+  .tool-name {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  /* EXPERIENCE */
+  .exp-timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .exp-timeline::before {
+    content: '';
+    position: absolute;
+    top: 0.5rem; left: 0;
+    width: 1px;
+    height: calc(100% - 0.5rem);
+    background: var(--border);
+  }
+
+  .exp-item {
+    position: relative;
+    padding-bottom: 2.5rem;
+  }
+
+  .exp-item:last-child { padding-bottom: 0; }
+
+  .exp-item::before {
+    content: '';
+    position: absolute;
+    left: -2rem;
+    top: 0.5rem;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--text-dim);
+    border: 1px solid var(--border);
+  }
+
+  .exp-item.current::before {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .exp-year {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.35rem;
+  }
+
+  .exp-role {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+  }
+
+  .exp-company {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .exp-desc {
+    font-size: 13px;
+    color: var(--text-dim);
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* CONTACT */
+  #contact {
+    background: var(--bg-card);
+    border-top: 1px solid var(--border);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .contact-headline {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-headline em { font-style: italic; color: var(--accent); }
+
+  .contact-sub {
+    font-size: 1rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .contact-link {
+    background: var(--bg-card2);
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-decoration: none;
+    transition: background 0.2s;
+    gap: 1rem;
+  }
+
+  .contact-link:hover { background: var(--bg); }
+
+  .contact-link-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+    width: 80px;
+  }
+
+  .contact-link-value {
+    font-size: 14px;
+    color: var(--text-muted);
+    flex: 1;
+  }
+
+  .contact-link:hover .contact-link-value { color: var(--text); }
+
+  .contact-link-arrow {
+    color: var(--text-dim);
+    font-size: 16px;
+    transition: transform 0.2s, color 0.2s;
+  }
+
+  .contact-link:hover .contact-link-arrow {
+    color: var(--accent);
+    transform: translate(3px, -3px);
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 2.5rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.06em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up {
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards;
+  }
+
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.35s; }
+  .delay-4 { animation-delay: 0.5s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .tools-grid { grid-template-columns: repeat(2, 1fr); }
+    section { padding: 4rem 0; }
+    .container { padding: 0 1.5rem; }
+    footer { flex-direction: column; gap: 0.75rem; text-align: center; }
+  }
+
+  @media (max-width: 600px) {
+    .tools-grid { grid-template-columns: 1fr 1fr; }
+    .cases-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">SDV.M</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#tools">Stack</a></li>
+    <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-eyebrow fade-up">AI Automation Specialist · Philippines</div>
+        <h1 class="fade-up delay-1">I automate the<br><em>hard parts</em><br>of business.</h1>
+        <p class="hero-sub fade-up delay-2">Building intelligent n8n workflows that turn messy operations into clean, scalable systems — from lead capture to client onboarding.</p>
+        <div class="hero-actions fade-up delay-3">
+          <a href="#work" class="btn-primary">View Case Studies</a>
+          <a href="#contact" class="btn-ghost">Get in Touch</a>
+        </div>
+      </div>
+      <div class="fade-up delay-4">
+        <div class="hero-stats">
+          <div class="stat-block">
+            <div class="stat-num">10+</div>
+            <div class="stat-label">Workflows in production</div>
+          </div>
+          <div class="stat-block">
+            <div class="stat-num">5</div>
+            <div class="stat-label">Business domains automated</div>
+          </div>
+          <div class="stat-block">
+            <div class="stat-num">4+</div>
+            <div class="stat-label">Years engineering background</div>
+          </div>
+          <div class="stat-block">
+            <div class="stat-num">3</div>
+            <div class="stat-label">AI models integrated (Claude, Groq, Gemini)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-body">
+        <div class="section-label">About</div>
+        <h2>Engineer by training.<br><em>Automator</em> by obsession.</h2>
+        <p>I spent four years as a civil and QA/QC engineer learning how to find failure points before they become expensive problems. Now I apply that same diagnostic thinking to business operations — mapping where processes break, stall, or require unnecessary human intervention.</p>
+        <p>My stack centers on <strong>n8n</strong>, which I pair with <strong>Claude, Groq, and Gemini</strong> to build workflows that don't just move data — they understand it. Every workflow I build is designed to run production-ready, fail gracefully, and hand off to humans only when it should.</p>
+        <p>I'm based in the Philippines and available for <strong>remote AI Automation roles</strong> globally. I work best with teams that have messy processes they want to clean up and scale.</p>
+      </div>
+      <div>
+        <div class="about-aside">
+          <div class="aside-item">
+            <div class="aside-label">Location</div>
+            <div class="aside-value">Philippines · Remote</div>
+          </div>
+          <div class="aside-item">
+            <div class="aside-label">Speciality</div>
+            <div class="aside-value">n8n · AI Workflow Design</div>
+          </div>
+          <div class="aside-item">
+            <div class="aside-label">Background</div>
+            <div class="aside-value">Civil & QA/QC Engineering</div>
+          </div>
+          <div class="aside-item">
+            <div class="aside-label">Status</div>
+            <div class="aside-value" style="color: var(--teal);">Open to opportunities</div>
+          </div>
+          <div class="aside-item">
+            <div class="aside-label">Timezone</div>
+            <div class="aside-value">UTC+8 · Flexible</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WORK -->
+<section id="work">
+  <div class="container">
+    <div class="section-label">Case Studies</div>
+    <h2>Workflows that <em>work.</em></h2>
+    <p class="section-intro">Ten production workflows across five business domains. Each one built to solve a specific operational bottleneck.</p>
+
+    <div class="case-filters">
+      <button class="filter-btn active" onclick="filterCases('all', this)">All</button>
+      <button class="filter-btn" onclick="filterCases('crm', this)">CRM & Lead</button>
+      <button class="filter-btn" onclick="filterCases('support', this)">Support</button>
+      <button class="filter-btn" onclick="filterCases('onboarding', this)">Onboarding</button>
+      <button class="filter-btn" onclick="filterCases('backoffice', this)">Back Office</button>
+      <button class="filter-btn" onclick="filterCases('talent', this)">Talent</button>
+    </div>
+
+    <div class="cases-grid" id="casesGrid">
+
+      <div class="case-card" data-cat="crm">
+        <div class="case-tag">WF01 · <span>Lead & CRM</span></div>
+        <div class="case-title">Lead Capture & CRM Intake Automation</div>
+        <div class="case-problem">Sales teams were manually logging leads from Facebook Ads and Gmail into HubSpot — a slow, error-prone process that caused follow-up delays of 24–48 hours.</div>
+        <div class="case-stack">
+          <span class="stack-pill">n8n</span>
+          <span class="stack-pill">HubSpot</span>
+          <span class="stack-pill">Gmail</span>
+          <span class="stack-pill">Facebook Ads</span>
+          <span class="stack-pill">Claude</span>
+        </div>
+        <div class="case-outcome">Lead enrichment and CRM entry within 60 seconds of form submission</div>
+      </div>
+
+      <div class="case-card" data-cat="crm">
+        <div class="case-tag">WF09 · <span>Lead & CRM</span></div>
+        <div class="case-title">AI Lead-to-Revenue Agent</div>
+        <div class="case-problem">High lead volume with no prioritization meant sales reps spent time on cold prospects while hot leads went cold. No scoring, no routing, no urgency signals.</div>
+        <div class="case-stack">
+          <span class="stack-pill">n8n</span>
+          <span class="stack-pill">Groq</span>
+          <span class="stack-pill">HubSpot</span>
+          <span class="stack-pill">Slack</span>
+        </div>
+        <div class="case-outcome">AI-scored leads routed to reps with priority flags and next-action suggestions</div>
+      </div>
+
+      <div class="case-card" data-cat="support">
+        <div class="case-tag">WF03 · <span>Support</span></div>
+        <div class="case-title">Omnichannel Support Triage System</div>
+        <div class="case-problem">Support requests arrived across Gmail, Facebook, website chat, and WhatsApp with no unified queue. Agents were context-switching constantly and missing SLAs.</div>
+        <div class="case-stack">
+          <span class="stack-pill">n8n</span>
+          <span class="stack-pill">Gmail</span>
+          <span class="stack-pill">Facebook</span>
+          <span class="stack-pill">WhatsApp</span>
+          <span class="stack-pill">Claude</span>
+        </div>
+        <div class="case-outcome">Single intelligent queue with AI-classified urgency and auto-assigned routing</div>
+      </div>
+
+      <div class="case-card" data-cat="support">
+        <div class="case-tag">WF10 · <span>Support</span></div>
+        <div class="case-title">AI-Powered Triage & Escalation Agent</div>
+        <div class="case-problem">Level-1 support was handling tickets that AI could resolve autonomously, while complex issues sat unescalated. No clear handoff logic between bot and human agents.</div>
+        <div class="case-stack">
+          <span class="stack-pill">n8n</span>
+          <span class="stack-pill">Claude</span>
+          <span class="stack-pill">Zendesk</span>
+          <span class="stack-pill">Slack</span>
+        </div>
+        <div class="case-outcome">60%+ of L1 tickets resolved autonomously, critical issues escalated in under 2 min</div>
+      </div>
+
+      <div class="case-card" data-cat="onboarding">
+        <div class="case-tag">WF04 · <span>Onboarding</span></div>
+        <div class="case-title">HubSpot Onboarding Automation</div>
+        <div class="case-problem">New client onboarding required manual creation of Notion workspaces, welcome emails, and Google Sheets trackers. Each onboarding took 2–3 hours of ops time.</div>
+        <div class="case-stack">
+          <span class="stack-pill">n8n</span>
+          <span class="stack-pill">Notion</span>
+          <span class="stack-pill">Gmail</span>
+          <span class="stack-pill">Google Sheets</span>
+          <span class="stack-pill">HubSpot</span>
+        </div>
+        <div class="case-outcome">Full onboarding setup triggered automatically on deal close — zero manual steps</div>
+      </div>
+
+      <div class="case-card" data-cat="onboarding">
+        <div class="case-tag">WF05b · <span>Onboarding</span></div>
+        <div class="case-title">AI Client Onboarding & Retention</div>
+        <div class="case-problem">Client retention was reactive — churn happened before the team noticed engagement dropping. No automated check-ins, health scoring, or early warning signals.</div>
+        <div class="case-stack">
+          <span class="stack-pill">n8n</span>
+          <span class="stack-pill">Airtable</span>
+          <span class="stack-pill">Slack</span>
+          <span class="stack-pill">Gemini</span>
+          <span class="stack-pill">Gmail</span>
+        </div>
+        <div class="case-outcome">Automated health scoring and proactive check-in sequences based on engagement signals</div>
+      </div>
+
+      <div class="case-card" data-cat="backoffice">
+        <div class="case-tag">WF02 · <span>Back Office</span></div>
+        <div class="case-title">Invoice & Payment Automation</div>
+        <div class="case-problem">Finance team was manually generating invoices from spreadsheet data, sending them via Gmail, and updating payment status by hand — a weekly 6–8 hour task.</div>
+        <div class="case-stack">
+          <span class="stack-pill">n8n</span>
+          <span class="stack-pill">Google Sheets</span>
+          <span class="stack-pill">Gmail</span>
+          <span class="stack-pill">Stripe</span>
+        </div>
+        <div class="case-outcome">Invoice generation, sending, and status sync fully automated on trigger or schedule</div>
+      </div>
+
+      <div class="case-card" data-cat="backoffice">
+        <div class="case-tag">WF05a · <span>Back Office</span></div>
+        <div class="case-title">Content & Social Media Automation</div>
+        <div class="case-problem">Marketing team spent hours drafting, formatting, and scheduling content across platforms. No system for repurposing long-form content into short-form distribution.</div>
+        <div class="case-stack">
+          <span class="stack-pill">n8n</span>
+          <span class="stack-pill">Claude</span>
+          <span class="stack-pill">Buffer</span>
+          <span class="stack-pill">Google Docs</span>
+          <span class="stack-pill">Airtable</span>
+        </div>
+        <div class="case-outcome">Blog-to-social pipeline that auto-generates and schedules platform-optimized posts</div>
+      </div>
+
+      <div class="case-card" data-cat="talent">
+        <div class="case-tag">WF07 · <span>Talent</span></div>
+        <div class="case-title">AI Engineer Candidate Screening</div>
+        <div class="case-problem">Technical recruiting for AI roles required manually reviewing hundreds of applications for skills that are hard to assess from a CV alone. Time to first screen was 5+ days.</div>
+        <div class="case-stack">
+          <span class="stack-pill">n8n</span>
+          <span class="stack-pill">Claude</span>
+          <span class="stack-pill">Airtable</span>
+          <span class="stack-pill">Gmail</span>
+          <span class="stack-pill">GitHub API</span>
+        </div>
+        <div class="case-outcome">AI-scored and ranked candidates with GitHub analysis delivered in under 10 minutes per batch</div>
+      </div>
+
+      <div class="case-card" data-cat="talent">
+        <div class="case-tag">WF08 · <span>Talent</span></div>
+        <div class="case-title">Free Agent Talent Pipeline</div>
+        <div class="case-problem">Sourcing freelance AI talent required browsing multiple platforms manually. No system to track, score, or maintain relationships with potential contractors between projects.</div>
+        <div class="case-stack">
+          <span class="stack-pill">n8n</span>
+          <span class="stack-pill">Airtable</span>
+          <span class="stack-pill">GitHub</span>
+          <span class="stack-pill">Groq</span>
+          <span class="stack-pill">Slack</span>
+        </div>
+        <div class="case-outcome">Continuously updated talent pool with AI-enriched profiles and availability tracking</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TOOLS -->
+<section id="tools">
+  <div class="container">
+    <div class="section-label">Stack</div>
+    <h2>Tools I <em>build with.</em></h2>
+    <p class="section-intro">The specific technologies in each production workflow.</p>
+
+    <div style="display: flex; flex-direction: column; gap: 2rem;">
+
+      <div>
+        <div style="font-family: var(--mono); font-size: 11px; color: var(--text-dim); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.75rem;">Orchestration & AI</div>
+        <div class="tools-grid">
+          <div class="tool-item"><div class="tool-dot accent"></div><span class="tool-name">n8n</span></div>
+          <div class="tool-item"><div class="tool-dot accent"></div><span class="tool-name">Claude (Anthropic)</span></div>
+          <div class="tool-item"><div class="tool-dot accent"></div><span class="tool-name">Groq</span></div>
+          <div class="tool-item"><div class="tool-dot accent"></div><span class="tool-name">Google Gemini</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-family: var(--mono); font-size: 11px; color: var(--text-dim); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.75rem;">CRM & Communication</div>
+        <div class="tools-grid">
+          <div class="tool-item"><div class="tool-dot teal"></div><span class="tool-name">HubSpot</span></div>
+          <div class="tool-item"><div class="tool-dot teal"></div><span class="tool-name">Gmail</span></div>
+          <div class="tool-item"><div class="tool-dot teal"></div><span class="tool-name">Slack</span></div>
+          <div class="tool-item"><div class="tool-dot teal"></div><span class="tool-name">WhatsApp</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-family: var(--mono); font-size: 11px; color: var(--text-dim); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.75rem;">Data & Databases</div>
+        <div class="tools-grid">
+          <div class="tool-item"><div class="tool-dot"></div><span class="tool-name">Airtable</span></div>
+          <div class="tool-item"><div class="tool-dot"></div><span class="tool-name">Google Sheets</span></div>
+          <div class="tool-item"><div class="tool-dot"></div><span class="tool-name">Notion</span></div>
+          <div class="tool-item"><div class="tool-dot"></div><span class="tool-name">Supabase</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-family: var(--mono); font-size: 11px; color: var(--text-dim); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.75rem;">Integrations & APIs</div>
+        <div class="tools-grid">
+          <div class="tool-item"><div class="tool-dot red"></div><span class="tool-name">Facebook Ads</span></div>
+          <div class="tool-item"><div class="tool-dot red"></div><span class="tool-name">GitHub API</span></div>
+          <div class="tool-item"><div class="tool-dot red"></div><span class="tool-name">Stripe</span></div>
+          <div class="tool-item"><div class="tool-dot red"></div><span class="tool-name">Webhooks / REST</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;">
+      <div>
+        <div class="section-label">Experience</div>
+        <h2>Where I've <em>been.</em></h2>
+        <div style="margin-top: 2.5rem;" class="exp-timeline">
+          <div class="exp-item current">
+            <div class="exp-year">2024 — Present</div>
+            <div class="exp-role">AI Automation Specialist</div>
+            <div class="exp-company">Independent / Remote</div>
+            <div class="exp-desc">Designing and building production-grade n8n workflows integrating Claude, Groq, and Gemini. 10+ workflows deployed across CRM, support, onboarding, back-office, and talent pipelines.</div>
+          </div>
+          <div class="exp-item">
+            <div class="exp-year">2020 — 2024</div>
+            <div class="exp-role">QA/QC Engineer</div>
+            <div class="exp-company">Construction & Infrastructure</div>
+            <div class="exp-desc">Quality assurance and control across large-scale civil engineering projects. Developed systematic approach to identifying failure points and building process documentation.</div>
+          </div>
+          <div class="exp-item">
+            <div class="exp-year">2018 — 2020</div>
+            <div class="exp-role">Civil Engineer</div>
+            <div class="exp-company">Philippines</div>
+            <div class="exp-desc">Structural design and project management. Foundation in systems thinking, specifications compliance, and methodical problem-solving.</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">Domains</div>
+        <h2>What I <em>automate.</em></h2>
+        <div style="margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 4px; overflow: hidden;">
+          <div style="background: var(--bg-card); padding: 1.25rem 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 14px; color: var(--text);">Lead Capture & CRM Intake</span>
+            <span style="font-family: var(--mono); font-size: 11px; color: var(--accent);">2 workflows</span>
+          </div>
+          <div style="background: var(--bg-card); padding: 1.25rem 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 14px; color: var(--text);">Customer Support Triage</span>
+            <span style="font-family: var(--mono); font-size: 11px; color: var(--accent);">2 workflows</span>
+          </div>
+          <div style="background: var(--bg-card); padding: 1.25rem 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 14px; color: var(--text);">Client Onboarding & Retention</span>
+            <span style="font-family: var(--mono); font-size: 11px; color: var(--accent);">2 workflows</span>
+          </div>
+          <div style="background: var(--bg-card); padding: 1.25rem 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 14px; color: var(--text);">Back-Office & Finance</span>
+            <span style="font-family: var(--mono); font-size: 11px; color: var(--accent);">2 workflows</span>
+          </div>
+          <div style="background: var(--bg-card); padding: 1.25rem 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 14px; color: var(--text);">AI Talent Pipelines</span>
+            <span style="font-family: var(--mono); font-size: 11px; color: var(--accent);">2 workflows</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <div class="section-label">Contact</div>
+        <div class="contact-headline">Let's build something <em>worth automating.</em></div>
+        <p class="contact-sub">I'm available for remote AI Automation roles and freelance workflow projects. If you have a process that's costing you hours each week, let's talk.</p>
+        <a href="mailto:sherwin@example.com" class="btn-primary">Send me an email</a>
+      </div>
+      <div>
+        <div class="contact-links">
+          <a href="mailto:sherwin@example.com" class="contact-link">
+            <span class="contact-link-label">Email</span>
+            <span class="contact-link-value">sherwin@example.com</span>
+            <span class="contact-link-arrow">↗</span>
+          </a>
+          <a href="https://linkedin.com/in/sherwin-macapia" class="contact-link">
+            <span class="contact-link-label">LinkedIn</span>
+            <span class="contact-link-value">linkedin.com/in/sherwin-macapia</span>
+            <span class="contact-link-arrow">↗</span>
+          </a>
+          <a href="https://github.com/sherwin-macapia" class="contact-link">
+            <span class="contact-link-label">GitHub</span>
+            <span class="contact-link-value">github.com/sherwin-macapia</span>
+            <span class="contact-link-arrow">↗</span>
+          </a>
+          <a href="#" class="contact-link">
+            <span class="contact-link-label">Resume</span>
+            <span class="contact-link-value">Download PDF</span>
+            <span class="contact-link-arrow">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Sherwin DV. Macapia</span>
+  <span>AI Automation Specialist · Philippines · Remote</span>
+  <span style="color: var(--accent);">Built with intent.</span>
+</footer>
+
+<script>
+  function filterCases(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.case-card').forEach(card => {
+      if (cat === 'all' || card.dataset.cat === cat) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // Intersection observer for scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.case-card, .tool-item, .exp-item, .stat-block').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(16px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
